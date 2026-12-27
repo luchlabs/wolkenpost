@@ -32,7 +32,8 @@ checked; only then the new slot becomes the boot slot and the cloud restarts.
 
 The repository moved from `avenqo/wolkenpost` to `luchlabs/wolkenpost` in December 2026. Firmware up to 0.2.17 still asks
 the old address and does not follow GitHub's redirect, so it shows *GitHub nicht erreichbar (301)*. Such a cloud needs
-0.2.18 or later once by *Firmware-Datei hochladen* (or USB); after that it finds updates by itself again.
+0.2.18 or later once by *Firmware-Datei hochladen* (or USB); after that it finds updates by itself again, also after
+another move: since 0.2.18 the check follows redirects, as long as nobody creates a new repository at the old address.
 
 There is no way to push an update from outside: the cloud sits behind the recipient's router. The recipient (or a
 visitor in that Wi-Fi) has to press the button.

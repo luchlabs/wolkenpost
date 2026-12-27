@@ -25,6 +25,7 @@ int httpGetJson(const char* url, JsonDocument& doc, const JsonDocument* filter) 
   fetchSetupTls(client);
   HTTPClient http;
   http.useHTTP10(true);                 // no chunked encoding, so the stream is plain JSON
+  http.setFollowRedirects(HTTPC_STRICT_FOLLOW_REDIRECTS);   // GitHub answers 301 after a repository has moved
   http.setTimeout(10000);
   http.setConnectTimeout(8000);
   http.setUserAgent("Wolkenpost/" FW_VERSION);
