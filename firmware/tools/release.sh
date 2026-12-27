@@ -49,7 +49,7 @@ out="$root/dist/wolkenpost-$version.bin"
 echo "== signing with $key"
 python3 "$signer" --bin "$build/wolkenpost.ino.bin" --key "$key" --out "$out" >/dev/null
 python3 "$signer" --verify "$out" --pubkey <(openssl pkey -in "$key" -pubout) | tail -1
-echo "== $out ($(stat -c %s "$out") bytes)"
+echo "== $out ($(($(wc -c < "$out"))) bytes)"
 
 if [ "${1:-}" = "--publish" ]; then
   git -C "$root" push origin HEAD
