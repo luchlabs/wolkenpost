@@ -17,7 +17,7 @@ the info page shows (hold the touch spot for 10 s). Its tab **Übersicht** offer
 The tab **Standort** holds the coordinates for the weather and the regional key (ARS) for the warnings (the same as
 the serial commands `loc` and `ars`).
 
-The cloud asks GitHub for the latest release of `avenqo/wolkenpost` one minute after the clock is set, then once a day
+The cloud asks GitHub for the latest release of `luchlabs/wolkenpost` one minute after the clock is set, then once a day
 (at a random minute within an hour, so not all at the same time). If the release is newer than the running firmware
 and has a `.bin` attached:
 
@@ -29,6 +29,10 @@ Nothing is installed until someone presses *Update installieren* (or types `upda
 Then the cloud downloads the file over HTTPS into the inactive app slot. The display shows `Update` with a progress
 bar; the running firmware keeps working, and on any error it simply stays. After a complete download the signature is
 checked; only then the new slot becomes the boot slot and the cloud restarts.
+
+The repository moved from `avenqo/wolkenpost` to `luchlabs/wolkenpost` in December 2026. Firmware up to 0.2.17 still asks
+the old address and does not follow GitHub's redirect, so it shows *GitHub nicht erreichbar (301)*. Such a cloud needs
+0.2.18 or later once by *Firmware-Datei hochladen* (or USB); after that it finds updates by itself again.
 
 There is no way to push an update from outside: the cloud sits behind the recipient's router. The recipient (or a
 visitor in that Wi-Fi) has to press the button.
@@ -256,7 +260,7 @@ chmod 600 ~/.config/wolkenpost/ota_private_key.pem
    ```
    ✓ Signature verification SUCCESSFUL!
    == .../dist/wolkenpost-0.2.1.bin (... bytes)
-   https://github.com/avenqo/wolkenpost/releases/tag/v0.2.1
+   https://github.com/luchlabs/wolkenpost/releases/tag/v0.2.1
    == published v0.2.1 ...
    ```
 

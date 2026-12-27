@@ -34,7 +34,7 @@ if [ "${1:-}" = "--publish" ]; then
   if ! git -C "$root" diff --quiet HEAD -- firmware/wolkenpost; then
     echo "firmware/wolkenpost has uncommitted changes: commit first, so the release matches the code"; exit 1
   fi
-  if gh release view "$tag" -R avenqo/wolkenpost >/dev/null 2>&1; then
+  if gh release view "$tag" -R luchlabs/wolkenpost >/dev/null 2>&1; then
     echo "release $tag exists already: raise FW_VERSION in config.h first"; exit 1
   fi
 fi
@@ -55,6 +55,6 @@ if [ "${1:-}" = "--publish" ]; then
   git -C "$root" push origin HEAD
   args=(--title "Wolkenpost $version" --target "$(git -C "$root" rev-parse HEAD)")
   if [ -n "${NOTES:-}" ]; then args+=(--notes "$NOTES"); fi
-  gh release create "$tag" "$out" -R avenqo/wolkenpost "${args[@]}"
+  gh release create "$tag" "$out" -R luchlabs/wolkenpost "${args[@]}"
   echo "== published $tag: the clouds show the update within a day, or at once with 'Jetzt prüfen'"
 fi

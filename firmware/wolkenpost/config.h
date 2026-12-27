@@ -3,7 +3,7 @@
 #pragma once
 #include <Arduino.h>
 
-#define FW_VERSION "0.2.17"
+#define FW_VERSION "0.2.18"
 
 // ---------- pins (ESP32 DevKit, see hardware/wolke.kicad_sch) ----------
 const uint8_t PIN_MATRIX = 5;    // through 74AHCT125 gate A and R1
@@ -84,7 +84,7 @@ const uint8_t  WARN_HALO_AWAY       = 6;                // halo level for a warn
 // ---------- firmware updates and web interface (docs/ota.md) ----------
 // The cloud asks GitHub for the latest release; it installs one only when someone presses the button in the
 // web interface (http://wolkenpost.local or the IP from the info page). Images must be signed (ota_key.h).
-const char* const OTA_RELEASES_URL = "https://api.github.com/repos/avenqo/wolkenpost/releases/latest";
+const char* const OTA_RELEASES_URL = "https://api.github.com/repos/luchlabs/wolkenpost/releases/latest";
 const uint32_t OTA_FIRST_CHECK_MS  = 60UL * 1000;           // first check this long after the clock is set
 const uint32_t OTA_CHECK_MS        = 24UL * 3600 * 1000;    // then once a day (plus up to 1 h at random)
 const uint32_t OTA_RETRY_MS        = 30UL * 60 * 1000;      // after a failed check
